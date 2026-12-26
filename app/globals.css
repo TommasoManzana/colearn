@@ -1,0 +1,72 @@
+@import "tailwindcss";
+@import "katex/dist/katex.min.css";
+
+@theme {
+  --color-page: #f3f6f3;
+  --color-surface: #ffffff;
+  --color-ink: #14231d;
+  --color-soft: #52625a;
+  --color-line: #dbe2dc;
+  --color-pine: #17513f;
+  --color-pine-deep: #0f3a2d;
+  --color-tint: #e4eee8;
+  --color-marker: #ffd84d;
+  --color-marker-soft: #fff3c4;
+  --color-good: #1b7347;
+  --color-bad: #b03a2e;
+  --color-bad-soft: #fbe9e6;
+  --font-sans: var(--font-geist), system-ui, sans-serif;
+  --font-display: var(--font-bricolage), var(--font-geist), sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-page text-ink font-sans antialiased;
+  }
+  h1, h2, h3 {
+    @apply font-display text-balance;
+  }
+  button:not(:disabled), summary {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-pine);
+    outline-offset: 2px;
+  }
+}
+
+/* The highlighter stroke marks whatever the lecture is about right now. */
+@utility highlight {
+  background: linear-gradient(transparent 58%, var(--color-marker) 58%, var(--color-marker) 94%, transparent 94%);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50;
+}
+@utility btn-primary {
+  @apply btn bg-pine text-white hover:bg-pine-deep;
+}
+@utility btn-quiet {
+  @apply btn border border-line bg-surface text-ink hover:bg-tint;
+}
+@utility card {
+  @apply rounded-2xl border border-line bg-surface;
+}
+@utility field {
+  @apply w-full rounded-lg border border-line bg-surface px-3 py-2 text-sm text-ink placeholder:text-soft;
+}
+
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.25rem 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

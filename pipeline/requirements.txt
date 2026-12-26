@@ -1,0 +1,2 @@
+openai-whisper
+ollama>=0.4

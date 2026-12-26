@@ -114,3 +114,7 @@ Built with Next.js, React, Tailwind CSS and KaTeX.
 ## Credits
 
 The lecture is [Introduction to Deep Learning, 2: ML Basics](https://www.youtube.com/watch?v=78mH_SjVXa4) by Matthias Niessner, Technical University of Munich. It is embedded from YouTube and belongs to its authors. This project is not affiliated with them.
+
+## License
+
+The code is released under the [MIT License](LICENSE). It does not cover the lecture video or its slides, including where they appear in the screenshots.
